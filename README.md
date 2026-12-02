@@ -196,6 +196,17 @@ allowed or refused through the filters above.
 Trap: check `EASY_SVG_PANEL_API` before you hook in. A filter cannot be
 probed for.
 
+### Fix the icon library switch for every site
+
+`easy_svg_settings_forced` (Easy SVG 5.1.0+) keeps the **Manage icons**
+switch (key `icons`) on or off whatever the site saved. Under **Easy SVG →
+Settings → General** it is then locked. File:
+`snippets/free/fix-icons-switch.php`.
+
+Trap: only the key `icons` with a real `true` or `false` counts. With Pro, put
+`"icons": true` into `wp-content/easy-svg-pro.json` instead; Pro passes it
+through this filter ([docs/rollout.md](docs/rollout.md)).
+
 ## Easy SVG Pro
 
 Every Pro feature has a switch under **Easy SVG → Settings → Features**.
@@ -306,6 +317,21 @@ the sidebar shows a text field and the page still draws the icon.
   `src/`, run `npm install && npm run build` in that folder.
 - `templates/javascript-block/`: plain script, no build step. The editor loads
   without Pro too and shows a text field then.
+
+**Builders with their own icon picker** (Pro 1.1.0+). Nothing to write:
+switch them on and your sets show up in the builder's own picker.
+
+| Builder | Switch | What happens | Without Pro |
+|---|---|---|---|
+| GenerateBlocks | GenerateBlocks | your sets in its icon library | the page keeps the SVG GenerateBlocks saved |
+| Kadence Blocks | Kadence Blocks | your sets in its icon picker | placed icons do not draw: Kadence stores only their name |
+| Bricks 2.4+ | Bricks | your sets copied into Bricks' icon sets | the copies stay in Bricks |
+| Divi 5.19+ | Divi | your sets copied into Divi's icon library | the copies stay in Divi |
+
+Traps: Bricks needs **Enable Bricks abilities** under **Bricks → AI**, and
+the role needs SVG uploads and the icon manager in Bricks' settings. Bricks and
+Divi copy in the background, a large set over several requests. A changed icon
+reaches the builder on the next run, not at once.
 
 Anywhere else the shortcode works: `[easy_svg_icon name="acme/front-door"]`.
 
