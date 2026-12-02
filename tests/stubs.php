@@ -17,7 +17,7 @@ $GLOBALS['hooks'] = array();
 $GLOBALS['calls'] = array();
 
 function add_filter( $hook, $cb, $priority = 10, $args = 1 ) {
-	$GLOBALS['hooks'][ $hook ][] = array( $cb, $args );
+	$GLOBALS['hooks'][ $hook ][] = array( $cb, $args, $priority );
 	return true;
 }
 function add_action( $hook, $cb, $priority = 10, $args = 1 ) {

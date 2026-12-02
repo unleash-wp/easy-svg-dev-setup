@@ -80,7 +80,9 @@ do it: the activation runs only for a signed-in administrator.
 
 ## 4. Switch the features on
 
-The free icon library first. Pro's features stay off without it:
+The free icon library first. Pro's features stay off without it. With Easy
+SVG 5.1.0 and Pro 1.1.0, `"icons": true` in the file below fixes it too. On
+older versions, per site:
 
 ```sh
 wp option update easy_svg_settings '{"icons":true}' --format=json
@@ -94,6 +96,7 @@ own choice back.
 ```json
 {
   "features": {
+    "icons": true,
     "sets": true,
     "cli": true,
     "icon_field_acf": true,
@@ -107,8 +110,12 @@ own choice back.
 
 - `sets` is the **Collections** switch: icon sets, theme folders, drop-in
   folders and pack plugins.
-- Integrations: `icon_field_acf`, `icon_field_lazyblocks`, `metabox`,
-  `elementor`, `wpbakery`, `impreza`, `avada`, `twig`, `icon_field_blocks`.
+- `icons` is Easy SVG's own icon library switch. Without Easy SVG 5.1.0,
+  `wp easy-svg config` warns that it was not applied.
+- Integrations: `icon_field_acf`, `icon_field_scf`, `icon_field_lazyblocks`,
+  `metabox`, `elementor`, `wpbakery`, `salient`, `uncode`, `impreza`,
+  `avada`, `twig`, `icon_field_blocks`, and since Pro 1.1.0
+  `generateblocks`, `kadence`, `bricks`, `divi`.
 - `environments` uses `wp_get_environment_type()`: `local`, `development`,
   `staging` or `production`.
 - Elsewhere than `wp-content`: set `EASY_SVG_PRO_CONFIG` in `wp-config.php`

@@ -31,6 +31,7 @@ $files = array(
 	'snippets/free/write-stored-icons.php',
 	'snippets/free/addon-sanitizer.php',
 	'snippets/free/panel-extension.php',
+	'snippets/free/fix-icons-switch.php',
 	'snippets/pro/register-collection.php',
 	'snippets/pro/source-folders.php',
 	'snippets/pro/registered-icon.php',
@@ -81,6 +82,10 @@ $icons = apply_filters(
 check( 'registrable_icons: wip- dropped, list kept', array( 'heart' ) === array_column( $icons, 'slug' ) );
 check( 'registrable_icons: a non-list passes through', 'nope' === apply_filters( 'easy_svg_registrable_icons', 'nope' ) );
 
+check( 'settings_forced: icons fixed on', array( 'icons' => true ) === apply_filters( 'easy_svg_settings_forced', array() ) );
+check( 'settings_forced: an earlier forced value is kept', array( 'icons' => true, 'x' => false ) == apply_filters( 'easy_svg_settings_forced', array( 'x' => false ) ) );
+check( 'settings_forced: a non-array becomes an array', array( 'icons' => true ) === apply_filters( 'easy_svg_settings_forced', 'nope' ) );
+check( 'settings_forced: runs after Pro at 10', 20 === ( $GLOBALS['hooks']['easy_svg_settings_forced'][0][2] ?? null ) );
 check( 'allowed_tags: feDropShadow appended', array( 'svg', 'feDropShadow' ) === apply_filters( 'esw_svg_allowed_tags', array( 'svg' ) ) );
 check( 'allowed_attributes: focusable appended', in_array( 'focusable', apply_filters( 'esw_svg_allowed_attributes', array() ), true ) );
 check( 'remote references: left at the default', ! isset( $GLOBALS['hooks']['esw_svg_remove_remote_references'] ) );
